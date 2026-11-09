@@ -14,6 +14,15 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    // Job-tracker UI tokens (from Figma "Board / Applied")
+    surface: '#f8fafc',
+    card: '#ffffff',
+    cardBorder: '#e2e8f0',
+    textStrong: '#172033',
+    textMuted: '#64748b',
+    primary: '#2563eb',
+    primarySoft: '#eff6ff',
+    neutralSoft: '#eef2f6',
   },
   dark: {
     text: '#ffffff',
@@ -21,6 +30,15 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    // Job-tracker UI tokens (dark-mode equivalents of the Figma palette)
+    surface: '#0b1220',
+    card: '#111a2b',
+    cardBorder: '#243044',
+    textStrong: '#f1f5f9',
+    textMuted: '#94a3b8',
+    primary: '#3b82f6',
+    primarySoft: '#1e293b',
+    neutralSoft: '#1e293b',
   },
 } as const;
 
