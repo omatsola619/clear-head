@@ -23,6 +23,8 @@ export const Colors = {
     primary: '#2563eb',
     primarySoft: '#eff6ff',
     neutralSoft: '#eef2f6',
+    chip: '#f1f5f9',
+    danger: '#b42318',
   },
   dark: {
     text: '#ffffff',
@@ -39,6 +41,8 @@ export const Colors = {
     primary: '#3b82f6',
     primarySoft: '#1e293b',
     neutralSoft: '#1e293b',
+    chip: '#1e293b',
+    danger: '#f87171',
   },
 } as const;
 

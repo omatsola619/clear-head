@@ -88,14 +88,15 @@ export function AuthField({ label, password, helper, style, ...inputProps }: Aut
   );
 }
 
-export function PrimaryButton({ label, style, ...rest }: { label: string } & PressableProps) {
+export function PrimaryButton({ label, style, disabled, ...rest }: { label: string } & PressableProps) {
   const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
+      disabled={disabled}
       style={(state) => [
         styles.primaryButton,
-        { backgroundColor: theme.primary, opacity: state.pressed ? 0.9 : 1 },
+        { backgroundColor: theme.primary, opacity: state.pressed || disabled ? 0.6 : 1 },
         typeof style === 'function' ? style(state) : style,
       ]}
       {...rest}>

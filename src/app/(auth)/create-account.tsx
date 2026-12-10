@@ -6,12 +6,17 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthField, BrandHeader, cardShadow, PrimaryButton, PrivacyNote } from '@/components/auth-ui';
 import { BackArrow } from '@/components/icons';
 import { useTheme } from '@/hooks/use-theme';
+import { useAuth } from '@/store/auth';
 
 export default function CreateAccountScreen() {
   const theme = useTheme();
+  const { signUp } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const backToSignIn = () => {
     if (router.canGoBack()) {
@@ -19,6 +24,33 @@ export default function CreateAccountScreen() {
     } else {
       router.replace('/sign-in');
     }
+  };
+
+  const handleCreate = async () => {
+    if (submitting) return;
+    setError(null);
+    setNotice(null);
+    if (!name.trim() || !email.trim() || !password) {
+      setError('Enter your name, email, and a password to continue.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Use at least 8 characters for your password.');
+      return;
+    }
+    setSubmitting(true);
+    const { error: signUpError, needsConfirmation } = await signUp(name, email, password);
+    if (signUpError) {
+      setError(signUpError);
+      setSubmitting(false);
+      return;
+    }
+    if (needsConfirmation) {
+      setSubmitting(false);
+      setNotice('Account created. Check your email to confirm your address, then sign in.');
+      return;
+    }
+    // Session created — the auth guard redirects to the board.
   };
 
   return (
@@ -34,7 +66,6 @@ export default function CreateAccountScreen() {
                 { backgroundColor: theme.card, borderColor: theme.cardBorder },
                 cardShadow,
               ]}>
-              {/* Card introduction */}
               <View style={styles.cardIntro}>
                 <Text style={[styles.cardTitle, { color: theme.textStrong }]}>
                   Create your account
@@ -44,7 +75,6 @@ export default function CreateAccountScreen() {
                 </Text>
               </View>
 
-              {/* Account details */}
               <View style={styles.details}>
                 <AuthField
                   label="Full name"
@@ -72,12 +102,19 @@ export default function CreateAccountScreen() {
                   password
                   autoComplete="new-password"
                   helper="Use at least 8 characters."
+                  onSubmitEditing={handleCreate}
                 />
               </View>
 
-              {/* Account actions */}
+              {error ? <Text style={[styles.error, { color: theme.danger }]}>{error}</Text> : null}
+              {notice ? <Text style={[styles.notice, { color: theme.primary }]}>{notice}</Text> : null}
+
               <View style={styles.actions}>
-                <PrimaryButton label="Create account" onPress={() => router.replace('/')} />
+                <PrimaryButton
+                  label={submitting ? 'Creating account…' : 'Create account'}
+                  disabled={submitting}
+                  onPress={handleCreate}
+                />
                 <Pressable
                   accessibilityRole="button"
                   style={styles.backToSignIn}
@@ -137,6 +174,16 @@ const styles = StyleSheet.create({
   details: {
     gap: 16,
     width: '100%',
+  },
+  error: {
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  notice: {
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 18,
   },
   actions: {
     gap: 12,

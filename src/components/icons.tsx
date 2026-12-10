@@ -81,3 +81,121 @@ export function BackArrow({ size = 16, color }: { size?: number; color?: string 
   const xml = color ? backArrowXml.replaceAll('#2563EB', color) : backArrowXml;
   return <SvgXml xml={xml} width={size} height={size} />;
 }
+
+const chevronDownXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Symbol" d="M4.5 6.75L9 11.25L13.5 6.75" stroke-width="1.75" stroke-linecap="round" stroke="#64748B"/>
+</g>
+</svg>`;
+
+const clearXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Symbol" d="M12 4L8 8M8 8L4 12M8 8L4 4M8 8L12 12" stroke-width="1.75" stroke-linecap="round" stroke="#64748B"/>
+</g>
+</svg>`;
+
+const externalLinkXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Symbol" d="M14 6V2H10M14 2L6.66667 9.33333M12 8.66667V12.6667C12 13.0203 11.8595 13.3594 11.6095 13.6095C11.3594 13.8595 11.0203 14 10.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V5.33333C2 4.97971 2.14048 4.64057 2.39052 4.39052C2.64057 4.14048 2.97971 4 3.33333 4H7.33333" stroke-width="1.75" stroke-linecap="round" stroke="#2563EB"/>
+</g>
+</svg>`;
+
+const checkXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Symbol" d="M15.003 4.878L6.74888 13.122L2.997 9.37473" stroke-width="1.75" stroke-linecap="round" stroke="#2563EB"/>
+</g>
+</svg>`;
+
+const logOutXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="log-out">
+<path id="Vector" d="M12 5.25L15.75 9L12 12.75M15.75 9H6.75M6.75 15.75H3.75C3.35218 15.75 2.97064 15.592 2.68934 15.3107C2.40804 15.0294 2.25 14.6478 2.25 14.25V3.75C2.25 3.35218 2.40804 2.97064 2.68934 2.68934C2.97064 2.40804 3.35218 2.25 3.75 2.25H6.75" stroke-width="1.75" stroke-linecap="round" stroke="#2563EB"/>
+</g>
+</svg>`;
+
+const arrowLeftXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<path id="Symbol" d="M10 4.17L4.17 10L10 15.83M4.17 10H15.83" stroke-width="1.75" stroke-linecap="round" stroke="#172033"/>
+</g>
+</svg>`;
+
+const calendarXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<mask id="stroke0_cal" fill="white">
+<path d="M3.75 3.0024H6H12H14.25C15.0784 3.0024 15.75 3.6737 15.75 4.5018V7.5006V14.9976C15.75 15.8257 15.0784 16.497 14.25 16.497H3.75C2.92157 16.497 2.25 15.8257 2.25 14.9976V7.5006V4.5018C2.25 3.6737 2.92157 3.0024 3.75 3.0024Z"/>
+</mask>
+<path id="Symbol" d="M6.875 1.503C6.875 1.01975 6.48325 0.627998 6 0.627998C5.51675 0.627998 5.125 1.01975 5.125 1.503H6H6.875ZM5.125 4.5018C5.125 4.98505 5.51675 5.3768 6 5.3768C6.48325 5.3768 6.875 4.98505 6.875 4.5018H6H5.125ZM12.875 1.503C12.875 1.01975 12.4832 0.627998 12 0.627998C11.5168 0.627998 11.125 1.01975 11.125 1.503H12H12.875ZM11.125 4.5018C11.125 4.98505 11.5168 5.3768 12 5.3768C12.4832 5.3768 12.875 4.98505 12.875 4.5018H12H11.125ZM2.25 6.6256C1.76675 6.6256 1.375 7.01735 1.375 7.5006C1.375 7.98385 1.76675 8.3756 2.25 8.3756V7.5006V6.6256ZM15.75 8.3756C16.2332 8.3756 16.625 7.98385 16.625 7.5006C16.625 7.01735 16.2332 6.6256 15.75 6.6256V7.5006V8.3756ZM6 9.6244C5.51675 9.6244 5.125 10.0161 5.125 10.4994C5.125 10.9826 5.51675 11.3744 6 11.3744V10.4994V9.6244ZM6.0075 11.3744C6.49075 11.3744 6.8825 10.9826 6.8825 10.4994C6.8825 10.0161 6.49075 9.6244 6.0075 9.6244V10.4994V11.3744ZM9 9.6244C8.51675 9.6244 8.125 10.0161 8.125 10.4994C8.125 10.9826 8.51675 11.3744 9 11.3744V10.4994V9.6244ZM9.0075 11.3744C9.49075 11.3744 9.8825 10.9826 9.8825 10.4994C9.8825 10.0161 9.49075 9.6244 9.0075 9.6244V10.4994V11.3744ZM12 9.6244C11.5168 9.6244 11.125 10.0161 11.125 10.4994C11.125 10.9826 11.5168 11.3744 12 11.3744V10.4994V9.6244ZM12.0075 11.3744C12.4907 11.3744 12.8825 10.9826 12.8825 10.4994C12.8825 10.0161 12.4907 9.6244 12.0075 9.6244V10.4994V11.3744ZM6 12.6232C5.51675 12.6232 5.125 13.0149 5.125 13.4982C5.125 13.9814 5.51675 14.3732 6 14.3732V13.4982V12.6232ZM6.0075 14.3732C6.49075 14.3732 6.8825 13.9814 6.8825 13.4982C6.8825 13.0149 6.49075 12.6232 6.0075 12.6232V13.4982V14.3732ZM9 12.6232C8.51675 12.6232 8.125 13.0149 8.125 13.4982C8.125 13.9814 8.51675 14.3732 9 14.3732V13.4982V12.6232ZM9.0075 14.3732C9.49075 14.3732 9.8825 13.9814 9.8825 13.4982C9.8825 13.0149 9.49075 12.6232 9.0075 12.6232V13.4982V14.3732ZM12 12.6232C11.5168 12.6232 11.125 13.0149 11.125 13.4982C11.125 13.9814 11.5168 14.3732 12 14.3732V13.4982V12.6232ZM12.0075 14.3732C12.4907 14.3732 12.8825 13.9814 12.8825 13.4982C12.8825 13.0149 12.4907 12.6232 12.0075 12.6232V13.4982V14.3732ZM6 1.503H5.125V3.0024H6H6.875V1.503H6ZM6 3.0024H5.125V4.5018H6H6.875V3.0024H6ZM12 1.503H11.125V3.0024H12H12.875V1.503H12ZM12 3.0024H11.125V4.5018H12H12.875V3.0024H12ZM2.25 7.5006V8.3756H15.75V7.5006V6.6256H2.25V7.5006ZM6 10.4994V11.3744H6.0075V10.4994V9.6244H6V10.4994ZM9 10.4994V11.3744H9.0075V10.4994V9.6244H9V10.4994ZM12 10.4994V11.3744H12.0075V10.4994V9.6244H12V10.4994ZM6 13.4982V14.3732H6.0075V13.4982V12.6232H6V13.4982ZM9 13.4982V14.3732H9.0075V13.4982V12.6232H9V13.4982ZM12 13.4982V14.3732H12.0075V13.4982V12.6232H12V13.4982ZM3.75 3.0024V4.7524H6V3.0024V1.2524H3.75V3.0024ZM6 3.0024V4.7524H12V3.0024V1.2524H6V3.0024ZM12 3.0024V4.7524H14.25V3.0024V1.2524H12V3.0024ZM14.25 3.0024V4.7524C14.1126 4.7524 14 4.64086 14 4.5018H15.75H17.5C17.5 2.70654 16.0443 1.2524 14.25 1.2524V3.0024ZM15.75 4.5018H14V7.5006H15.75H17.5V4.5018H15.75ZM15.75 7.5006H14V14.9976H15.75H17.5V7.5006H15.75ZM15.75 14.9976H14C14 14.8585 14.1126 14.747 14.25 14.747V16.497V18.247C16.0443 18.247 17.5 16.7929 17.5 14.9976H15.75ZM14.25 16.497V14.747H3.75V16.497V18.247H14.25V16.497ZM3.75 16.497V14.747C3.88741 14.747 4 14.8585 4 14.9976H2.25H0.5C0.5 16.7929 1.95573 18.247 3.75 18.247V16.497ZM2.25 14.9976H4V7.5006H2.25H0.5V14.9976H2.25ZM2.25 7.5006H4V4.5018H2.25H0.5V7.5006H2.25ZM2.25 4.5018H4C4 4.64086 3.88741 4.7524 3.75 4.7524V3.0024V1.2524C1.95573 1.2524 0.5 2.70654 0.5 4.5018H2.25Z" fill="#64748B" mask="url(#stroke0_cal)"/>
+</g>
+</svg>`;
+
+const clockXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<mask id="stroke0_clk" fill="white">
+<path d="M9 16.497C13.1405 16.497 16.497 13.1405 16.497 9C16.497 4.85952 13.1405 1.503 9 1.503C4.85952 1.503 1.503 4.85952 1.503 9C1.503 13.1405 4.85952 16.497 9 16.497Z"/>
+</mask>
+<path id="Symbol" d="M9.875 4.5018C9.875 4.01855 9.48325 3.6268 9 3.6268C8.51675 3.6268 8.125 4.01855 8.125 4.5018H9H9.875ZM9 9H8.125V9.875H9V9ZM11.9988 9.875C12.482 9.875 12.8738 9.48325 12.8738 9C12.8738 8.51675 12.482 8.125 11.9988 8.125V9V9.875ZM9 4.5018H8.125V9H9H9.875V4.5018H9ZM9 9V9.875H11.9988V9V8.125H9V9ZM16.497 9H14.747C14.747 12.174 12.174 14.747 9 14.747V16.497V18.247C14.107 18.247 18.247 14.107 18.247 9H16.497ZM9 16.497V14.747C5.82602 14.747 3.253 12.174 3.253 9H1.503H-0.247002C-0.247002 14.107 3.89302 18.247 9 18.247V16.497ZM1.503 9H3.253C3.253 5.82602 5.82602 3.253 9 3.253V1.503V-0.247002C3.89302 -0.247002 -0.247002 3.89302 -0.247002 9H1.503ZM9 1.503V3.253C12.174 3.253 14.747 5.82602 14.747 9H16.497H18.247C18.247 3.89302 14.107 -0.247002 9 -0.247002V1.503Z" fill="#64748B" mask="url(#stroke0_clk)"/>
+</g>
+</svg>`;
+
+const noMatchXml = `<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon">
+<mask id="stroke0_nm" fill="white">
+<path d="M10.9999 18.9998C15.4181 18.9998 18.9998 15.4181 18.9998 10.9999C18.9998 6.58168 15.4181 3 10.9999 3C6.58168 3 3 6.58168 3 10.9999C3 15.4181 6.58168 18.9998 10.9999 18.9998Z"/>
+</mask>
+<path id="Symbol" d="M14.1186 9.11866C14.4603 8.77695 14.4603 8.22293 14.1186 7.88122C13.7769 7.53951 13.2229 7.53951 12.8812 7.88122L13.4999 8.49994L14.1186 9.11866ZM7.88122 12.8812C7.53951 13.2229 7.53951 13.7769 7.88122 14.1186C8.22293 14.4603 8.77695 14.4603 9.11866 14.1186L8.49994 13.4999L7.88122 12.8812ZM9.11866 7.88122C8.77695 7.53951 8.22293 7.53951 7.88122 7.88122C7.53951 8.22293 7.53951 8.77695 7.88122 9.11866L8.49994 8.49994L9.11866 7.88122ZM12.8812 14.1186C13.2229 14.4603 13.7769 14.4603 14.1186 14.1186C14.4603 13.7769 14.4603 13.2229 14.1186 12.8812L13.4999 13.4999L12.8812 14.1186ZM20.3813 21.6187C20.723 21.9604 21.277 21.9604 21.6187 21.6187C21.9604 21.277 21.9604 20.723 21.6187 20.3813L21 21L20.3813 21.6187ZM17.3188 16.0813C16.9771 15.7396 16.423 15.7396 16.0813 16.0813C15.7396 16.423 15.7396 16.9771 16.0813 17.3188L16.7 16.7L17.3188 16.0813ZM13.4999 8.49994L12.8812 7.88122L10.3812 10.3812L10.9999 10.9999L11.6186 11.6186L14.1186 9.11866L13.4999 8.49994ZM10.9999 10.9999L10.3812 10.3812L7.88122 12.8812L8.49994 13.4999L9.11866 14.1186L11.6186 11.6186L10.9999 10.9999ZM8.49994 8.49994L7.88122 9.11866L10.3812 11.6186L10.9999 10.9999L11.6186 10.3812L9.11866 7.88122L8.49994 8.49994ZM10.9999 10.9999L10.3812 11.6186L12.8812 14.1186L13.4999 13.4999L14.1186 12.8812L11.6186 10.3812L10.9999 10.9999ZM21 21L21.6187 20.3813L17.3188 16.0813L16.7 16.7L16.0813 17.3188L20.3813 21.6187L21 21ZM18.9998 10.9999H17.2498C17.2498 14.4516 14.4516 17.2498 10.9999 17.2498V18.9998V20.7498C16.3846 20.7498 20.7498 16.3846 20.7498 10.9999H18.9998ZM10.9999 18.9998V17.2498C7.54818 17.2498 4.75 14.4516 4.75 10.9999H3H1.25C1.25 16.3846 5.61518 20.7498 10.9999 20.7498V18.9998ZM3 10.9999H4.75C4.75 7.54818 7.54818 4.75 10.9999 4.75V3V1.25C5.61518 1.25 1.25 5.61518 1.25 10.9999H3ZM10.9999 3V4.75C14.4516 4.75 17.2498 7.54818 17.2498 10.9999H18.9998H20.7498C20.7498 5.61518 16.3846 1.25 10.9999 1.25V3Z" fill="#64748B" mask="url(#stroke0_nm)"/>
+</g>
+</svg>`;
+
+export function ChevronDown({ size = 18, color }: { size?: number; color?: string }) {
+  const xml = color ? chevronDownXml.replaceAll('#64748B', color) : chevronDownXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function ClearIcon({ size = 16, color }: { size?: number; color?: string }) {
+  const xml = color ? clearXml.replaceAll('#64748B', color) : clearXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function ExternalLinkIcon({ size = 16, color }: { size?: number; color?: string }) {
+  const xml = color ? externalLinkXml.replaceAll('#2563EB', color) : externalLinkXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function CheckIcon({ size = 18, color }: { size?: number; color?: string }) {
+  const xml = color ? checkXml.replaceAll('#2563EB', color) : checkXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function LogOutIcon({ size = 18, color }: { size?: number; color?: string }) {
+  const xml = color ? logOutXml.replaceAll('#2563EB', color) : logOutXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function ArrowLeft({ size = 20, color }: { size?: number; color?: string }) {
+  const xml = color ? arrowLeftXml.replaceAll('#172033', color) : arrowLeftXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function CalendarIcon({ size = 18, color }: { size?: number; color?: string }) {
+  const xml = color ? calendarXml.replaceAll('#64748B', color) : calendarXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function ClockIcon({ size = 18, color }: { size?: number; color?: string }) {
+  const xml = color ? clockXml.replaceAll('#64748B', color) : clockXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+export function NoMatchIcon({ size = 24, color }: { size?: number; color?: string }) {
+  const xml = color ? noMatchXml.replaceAll('#64748B', color) : noMatchXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}
+
+const bellXml = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.5 6.75C13.5 5.55653 13.0259 4.41193 12.182 3.56802C11.3381 2.72411 10.1935 2.25 9 2.25C7.80653 2.25 6.66193 2.72411 5.81802 3.56802C4.97411 4.41193 4.5 5.55653 4.5 6.75C4.5 11.25 2.25 12.75 2.25 12.75H15.75C15.75 12.75 13.5 11.25 13.5 6.75Z" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.2975 15.75C10.1657 15.9773 9.9764 16.166 9.74868 16.2971C9.52097 16.4283 9.26272 16.4973 9 16.4973C8.73728 16.4973 8.47903 16.4283 8.25132 16.2971C8.0236 16.166 7.83432 15.9773 7.7025 15.75" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+export function BellIcon({ size = 18, color }: { size?: number; color?: string }) {
+  const xml = color ? bellXml.replaceAll('#64748B', color) : bellXml;
+  return <SvgXml xml={xml} width={size} height={size} />;
+}

@@ -12,11 +12,31 @@ import {
   SecondaryButton,
 } from '@/components/auth-ui';
 import { useTheme } from '@/hooks/use-theme';
+import { useAuth } from '@/store/auth';
 
 export default function SignInScreen() {
   const theme = useTheme();
+  const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSignIn = async () => {
+    if (submitting) return;
+    setError(null);
+    if (!email.trim() || !password) {
+      setError('Enter your email and password to continue.');
+      return;
+    }
+    setSubmitting(true);
+    const { error: signInError } = await signIn(email, password);
+    if (signInError) {
+      setError(signInError);
+      setSubmitting(false);
+    }
+    // On success the auth guard redirects to the board.
+  };
 
   return (
     <View style={[styles.root, { backgroundColor: theme.surface }]}>
@@ -31,7 +51,6 @@ export default function SignInScreen() {
                 { backgroundColor: theme.card, borderColor: theme.cardBorder },
                 cardShadow,
               ]}>
-              {/* Card introduction */}
               <View style={styles.cardIntro}>
                 <Text style={[styles.cardTitle, { color: theme.textStrong }]}>Welcome back</Text>
                 <Text style={[styles.cardSubtitle, { color: theme.textMuted }]}>
@@ -39,7 +58,6 @@ export default function SignInScreen() {
                 </Text>
               </View>
 
-              {/* Sign-in form */}
               <View style={styles.form}>
                 <View style={styles.credentials}>
                   <AuthField
@@ -60,6 +78,7 @@ export default function SignInScreen() {
                       onChangeText={setPassword}
                       password
                       autoComplete="password"
+                      onSubmitEditing={handleSignIn}
                     />
                     <Pressable
                       accessibilityRole="button"
@@ -71,10 +90,16 @@ export default function SignInScreen() {
                     </Pressable>
                   </View>
                 </View>
-                <PrimaryButton label="Sign in" onPress={() => router.replace('/')} />
+
+                {error ? <Text style={[styles.error, { color: theme.danger }]}>{error}</Text> : null}
+
+                <PrimaryButton
+                  label={submitting ? 'Signing in…' : 'Sign in'}
+                  disabled={submitting}
+                  onPress={handleSignIn}
+                />
               </View>
 
-              {/* Account creation */}
               <View style={styles.accountCreation}>
                 <View style={styles.dividerRow}>
                   <View style={[styles.divider, { backgroundColor: theme.cardBorder }]} />
@@ -157,6 +182,11 @@ const styles = StyleSheet.create({
   forgotText: {
     fontSize: 14,
     fontWeight: '400',
+  },
+  error: {
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 18,
   },
   accountCreation: {
     gap: 16,
